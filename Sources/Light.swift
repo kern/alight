@@ -75,7 +75,10 @@ final class Light: ObservableObject, Identifiable {
         self.isManual = isManual
         id = info.serialNumber.flatMap { $0.isEmpty ? nil : $0 } ?? address.text
         model = info.productName ?? "Elgato light"
-        name = info.displayName.flatMap { $0.isEmpty ? nil : $0 } ?? model
+        // The light's own name can be blank even when it announces one over Bonjour.
+        var announcedName: String?
+        if case .service(let service, _, _, _) = endpoint { announcedName = service }
+        name = info.displayName.flatMap { $0.isEmpty ? nil : $0 } ?? announcedName ?? model
         show(status)
     }
 
