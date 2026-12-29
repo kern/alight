@@ -27,10 +27,12 @@ extension Address {
 /// Finds Elgato lights with Bonjour.
 final class Discovery {
     private var browser: NWBrowser?
+    private let service: String
     private let onFound: ([NWEndpoint]) -> Void
     private let onBlocked: (Bool) -> Void
 
-    init(onFound: @escaping ([NWEndpoint]) -> Void, onBlocked: @escaping (Bool) -> Void) {
+    init(service: String = "_elg._tcp", onFound: @escaping ([NWEndpoint]) -> Void, onBlocked: @escaping (Bool) -> Void) {
+        self.service = service
         self.onFound = onFound
         self.onBlocked = onBlocked
         start()
@@ -38,7 +40,7 @@ final class Discovery {
 
     func start() {
         browser?.cancel()
-        let browser = NWBrowser(for: .bonjour(type: "_elg._tcp", domain: nil), using: .tcp)
+        let browser = NWBrowser(for: .bonjour(type: service, domain: nil), using: .tcp)
         browser.browseResultsChangedHandler = { [weak self] results, _ in
             self?.onFound(results.map(\.endpoint))
         }

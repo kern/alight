@@ -1,9 +1,5 @@
 // Run with: make test
-var failures = 0
-func check(_ condition: Bool, _ name: String) {
-    print(condition ? "ok    \(name)" : "FAIL  \(name)")
-    if !condition { failures += 1 }
-}
+import Foundation
 
 var auto = Policy(mode: .auto)
 check(!auto.wantsOn, "auto: off while the camera is idle")
@@ -30,4 +26,7 @@ check(Address("192.168.0.199") == Address(host: "192.168.0.199"), "address: defa
 check(Address(" light.local:80 ") == Address(host: "light.local", port: 80), "address: host and port")
 check(["", ":80", "a:b", "a:0", "a/b", "1:2:3"].allSatisfy { Address($0) == nil }, "address: rejects bad input")
 
-if failures > 0 { fatalError("\(failures) failed") }
+try await testLight()
+
+print(failures == 0 ? "All passed" : "\(failures) failed")
+exit(failures == 0 ? 0 : 1)

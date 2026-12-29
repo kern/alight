@@ -5,6 +5,10 @@
 <h1 align="center">Alight</h1>
 
 <p align="center">
+  <a href="https://github.com/kern/alight/actions/workflows/ci.yml"><img src="https://github.com/kern/alight/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+</p>
+
+<p align="center">
   A menu bar switch for Elgato lights that turns them on when your camera does.
 </p>
 
@@ -97,7 +101,7 @@ Elgato doesn't publish documentation for the local API, so a firmware update cou
 
 ```sh
 make         # build build/Alight.app
-make test    # run the tests
+make test    # run the tests, using a pretend light
 make clean   # remove build output
 ```
 
@@ -106,6 +110,8 @@ No light handy? Run a pretend one, and Alight will discover it:
 ```sh
 scripts/mock-light.py 9123 "Desk Light"
 ```
+
+It can also act out faults, such as dropping off the network. The top of the script explains how.
 
 | File | Purpose |
 | --- | --- |

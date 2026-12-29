@@ -21,7 +21,7 @@ build/Alight.icns: Sources/LightIcon.swift scripts/make-icon/main.swift
 
 test:
 	mkdir -p build
-	swiftc -swift-version 5 Sources/Policy.swift Sources/Discovery.swift Tests/main.swift -o build/tests
+	swiftc -swift-version 5 $(addprefix Sources/,Policy.swift Discovery.swift Light.swift) $(wildcard Tests/*.swift) -o build/tests
 	build/tests
 
 install: build
