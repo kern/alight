@@ -5,6 +5,7 @@ Usage: scripts/mock-light.py [port] [name]
 Answers the light's HTTP API and announces itself with Bonjour. Stop with Ctrl-C.
 """
 import json
+import signal
 import subprocess
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -44,6 +45,9 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+
+# Treat a plain kill like Ctrl-C, so the announcement below never outlives us.
+signal.signal(signal.SIGTERM, signal.default_int_handler)
 
 bonjour = subprocess.Popen(["dns-sd", "-R", name, "_elg._tcp", "local", str(port)], stdout=subprocess.DEVNULL)
 try:
