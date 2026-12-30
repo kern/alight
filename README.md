@@ -75,6 +75,16 @@ open alight://auto
 open alight://toggle
 ```
 
+## How it works
+
+| Part | Approach |
+| --- | --- |
+| Finding lights | Bonjour, looking for `_elg._tcp` |
+| Controlling them | The light's local HTTP API on port 9123 |
+| Noticing the camera | The "in use" flag macOS keeps for each camera, which needs no camera permission |
+
+Elgato doesn't publish documentation for the local API, so a firmware update could change it.
+
 ## Troubleshooting
 
 **No lights appear.**
@@ -87,15 +97,9 @@ open alight://toggle
 
 **The lights change when I'm using another Mac.** In Auto, each Mac turns the lights off when its own camera stops, even if another Mac is still on a call.
 
-## How it works
+## Uninstall
 
-| Part | Approach |
-| --- | --- |
-| Finding lights | Bonjour, looking for `_elg._tcp` |
-| Controlling them | The light's local HTTP API on port 9123 |
-| Noticing the camera | The "in use" flag macOS keeps for each camera, which needs no camera permission |
-
-Elgato doesn't publish documentation for the local API, so a firmware update could change it.
+Turn off **Open at login** first, then run `make uninstall`.
 
 ## Development
 
@@ -123,10 +127,16 @@ It can also act out faults, such as dropping off the network. The top of the scr
 | `Sources/CameraMonitor.swift` | Notices when a camera is in use |
 | `Sources/PanelView.swift` | The panel |
 | `Sources/LightIcon.swift` | Menu bar and app icon artwork |
+| `scripts/make-icon/main.swift` | Generates the app icon |
 
-## Uninstall
+## See also
 
-Turn off **Open at login** first, then run `make uninstall`.
+Alight is one of three menu bar switches that look and work alike:
+
+| App | What it does |
+| --- | --- |
+| [Awake](https://github.com/kern/awake) | Keeps your MacBook running, even with the lid closed |
+| [Abuzz](https://github.com/kern/abuzz) | Keeps your speakers from falling asleep |
 
 ## License
 
