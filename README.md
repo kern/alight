@@ -16,6 +16,8 @@
   <img src="docs/panel.png" width="362" alt="Alight's panel, with a mode switch and brightness and temperature sliders for two lights">
 </p>
 
+It was made for an [Elgato Key Light Air](https://www.elgato.com/us/en/p/key-light-air), and should work with Elgato's other Wi-Fi lights too.
+
 - **Automatic.** Lights turn on when any app uses your camera, and off when it stops.
 - **Finds your lights.** They appear by themselves, with no addresses to look up.
 - **Brightness and color temperature** for each light.
