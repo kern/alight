@@ -131,12 +131,14 @@ It can also act out faults, such as dropping off the network. The top of the scr
 
 ## See also
 
-Alight is one of three menu bar switches that look and work alike:
+Alight is one of three menu bar switches made for [@kern](https://github.com/kern)'s home desk setup. They look and work alike:
 
 | App | What it does |
 | --- | --- |
 | [Awake](https://github.com/kern/awake) | Keeps your MacBook running, even with the lid closed |
 | [Abuzz](https://github.com/kern/abuzz) | Keeps your speakers from falling asleep |
+
+The rest of the setup is in [@kern's dotfiles](https://github.com/kern/dotfiles).
 
 ## License
 
